@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📝 Blog Full Stack — Next.js 15 & Drizzle ORM
 
-## Getting Started
+Plataforma de publicação de artigos e notícias construída com **Next.js 15**, **React 19**, **TypeScript**, **Tailwind CSS v4** e **SQLite** via **Drizzle ORM**, com autenticação baseada em JWT, painel administrativo, editor Markdown e sanitização de conteúdo.
 
-First, run the development server:
+---
+
+## ✨ Funcionalidades e Arquitetura
+
+- **Persistência com Drizzle ORM + SQLite (`better-sqlite3`):** modelagem relacional, migrations (`drizzle-kit migrate`) e seeds (`src/db/drizzle/seed.ts`).
+- **Autenticação e Segurança:**
+  - Tokens **JWT** assinados com `jose` e armazenados em cookie de sessão.
+  - Hashing de senhas com `bcryptjs` (`src/utils/generate-hashed-password.ts`).
+  - Validação de dados com **Zod** e sanitização de HTML/Markdown com `sanitize-html` e `rehype-sanitize`.
+- **Editor & Renderização Markdown:** criação e edição com `@uiw/react-md-editor` e exibição segura com `react-markdown` + `remark-gfm`.
+- **Arquitetura em Camadas:** organização em `models/`, `dto/`, `repositories/` (padrão Repository com implementações Drizzle e JSON), `lib/` e `utils/`.
+
+---
+
+## 🧰 Tecnologias
+
+- **Framework & UI:** Next.js 15 (Turbopack), React 19, TypeScript, Tailwind CSS v4, Lucide React
+- **Banco de Dados:** SQLite (`better-sqlite3`), Drizzle ORM, Drizzle Kit
+- **Segurança & Validação:** `jose` (JWT), `bcryptjs`, `zod`, `sanitize-html`, `rehype-sanitize`
+- **Conteúdo:** `@uiw/react-md-editor`, `react-markdown`, `remark-gfm`, `slugify`
+
+---
+
+## ⚙️ Como Executar Localmente
 
 ```bash
+# 1. Clone o repositório e instale as dependências
+git clone https://github.com/Cryslash/blog-next.js.git
+cd blog-next.js
+npm install
+
+# 2. Configure as variáveis de ambiente usando .env.local-EXAMPLE como base
+cp .env.local-EXAMPLE .env.local
+
+# 3. Execute as migrations e o seed do banco SQLite
+npm run migrate
+npm run seed
+
+# 4. Inicie o servidor de desenvolvimento
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
